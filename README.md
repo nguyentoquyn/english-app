@@ -7,10 +7,12 @@ Web học tiếng Anh và ứng dụng Android. Kho chứa mã nguồn, dữ li�
 Đã dùng Node.js 26 và npm. Chạy trong thư mục vừa clone.
 
 ```sh
-npm ci
+npm ci --ignore-scripts
 node -e "require('node:fs').writeFileSync('.env.local','BETTER_AUTH_SECRET='+require('node:crypto').randomBytes(32).toString('hex')+'\nBETTER_AUTH_URL=http://localhost:3000\n',{flag:'wx'})"
 npm run dev
 ```
+
+Trên Windows x64, tùy chọn --ignore-scripts khi cài đặt giúp sử dụng SQLite biên dịch sẵn trong gói và tránh yêu cầu bộ công cụ C++. Các lệnh npm run dev và npm run build vẫn chạy bước chuẩn bị học liệu.
 
 Mở [Wiuedu](http://localhost:3000). Lệnh tạo cấu hình chỉ cần chạy một lần và không ghi đè tệp đã có. Dùng npm run build rồi npm start để chạy bản production. Các tệp phục vụ học ngoại tuyến trong public được tạo lại tự động khi chạy dev hoặc build. Âm thanh trong data/audio đã có sẵn, không cần chạy trình tạo âm thanh Windows.
 
