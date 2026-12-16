@@ -20,6 +20,10 @@ internal object LocalRules {
         BadgeCopy("dictation", "Tai sắc", "Chép chính tả đạt."),
         BadgeCopy("checkpoint", "Vượt ải", "Đạt bài kiểm tra một unit."),
         BadgeCopy("mock", "Vào phòng thi", "Đạt từ 80% một bài thi thử bấm giờ."),
+        BadgeCopy("flight", "Phi công ngôn ngữ", "Ghép đúng ba câu."),
+        BadgeCopy("pairs", "Đôi bạn từ vựng", "Ghép đúng bốn cặp từ."),
+        BadgeCopy("gap", "Thám tử từ vựng", "Điền ba từ còn thiếu."),
+        BadgeCopy("daily", "Một ngày trọn vẹn", "Hoàn thành ba thử thách trong một ngày."),
     )
 
     private val day = Regex("\\d{4}-\\d{2}-\\d{2}")

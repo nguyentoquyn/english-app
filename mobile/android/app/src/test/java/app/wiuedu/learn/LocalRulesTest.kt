@@ -7,13 +7,13 @@ import org.junit.Test
 
 class LocalRulesTest {
     @Test
-    fun badgesAreTheNineWebIds() {
+    fun badgesAreTheWebIds() {
         val ids = LocalRules.BADGES.map { it.id }
         assertEquals(
-            listOf("placement", "lesson", "streak7", "words50", "speak", "write", "dictation", "checkpoint", "mock"),
+            listOf("placement", "lesson", "streak7", "words50", "speak", "write", "dictation", "checkpoint", "mock", "flight", "pairs", "gap", "daily"),
             ids,
         )
-        assertEquals(9, ids.toSet().size)
+        assertEquals(13, ids.toSet().size)
         assertTrue(LocalRules.isBadge("mock"))
         assertFalse(LocalRules.isBadge("youtube"))
         assertFalse(LocalRules.isBadge(""))

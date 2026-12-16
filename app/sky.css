@@ -1,0 +1,108 @@
+.landing-port{background:linear-gradient(155deg,#e5fbff,#82dcff);color:#154766;border:2px solid #a7e8fa;box-shadow:0 7px #78c6dd}
+.landing-port:before{background:linear-gradient(90deg,#e0f9ff 32%,transparent 67%)}
+.sky-scene{position:absolute;inset:0 0 0 auto;width:55%;z-index:-2}
+.sky-scene>svg:first-child{width:100%;height:100%}
+.sky-scene .sky-pilot{width:51%;position:absolute;left:29%;bottom:11%;max-height:76%}
+.landing-port .port-copy{max-width:59%}
+.landing-port .port-copy h1,.day-heading h1,.day-panel h2,.day-view .flight h2,.study-view h1.font-serif,.next-study h2,.day-port h2{font-family:var(--font-be);font-weight:950;letter-spacing:-.033em;line-height:1.28}
+.landing-port .port-copy h1{color:#103c60;font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.15}
+.landing-port small{color:#096888;letter-spacing:.09em}
+.landing-port p{font-weight:650;max-width:34ch}
+.landing-port .harbor-start,.takeoff,.flight-buttons button:first-child,.trail-sign a{background:#6543dc;color:white;border-radius:1rem;box-shadow:0 5px #4026a8,inset 0 2px #ffffff40;padding:.8rem 1.25rem;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.pilot-wave,.pilot-blink{transform-box:fill-box;transform-origin:10% 80%}
+.pilot-blink{transform-origin:center}
+.workspace-main :is(.day-panel,.kit-card,.skill-dock a,.study-stage),.flight{border:2px solid var(--color-line);box-shadow:0 4px var(--color-line)}
+.workspace-main :is(.skill-dock a,.kit-press,.day-action,.launch-pad>a,.launch-pad>button,.port-actions button,.phrase-summary button){font-weight:850;border-radius:1rem}
+.workspace-links a[aria-current]{background:var(--color-foam);color:var(--color-teal-deep);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--color-teal) 36%,transparent)}
+.workspace-links a,.wiu-brand{font-family:var(--font-be);font-weight:900}
+.workspace-main .kit-press:not(:disabled){box-shadow:0 4px color-mix(in srgb,var(--color-teal-deep) 27%,var(--color-line))}
+.study-card [role=progressbar]{height:1rem;border:2px solid var(--color-foam)}
+.study-card [role=progressbar]>div{background:linear-gradient(#44dbaa 46%,#10b386 48%)}
+.sky-feedback,.pilot-win,.flight [role=status],.flight-medal{position:relative;font-weight:900;text-align:center}
+.sky-feedback{color:var(--color-amber);background:var(--color-amber-soft);border-radius:1rem;padding:.65rem;margin-top:1rem}
+.sky-feedback[data-hit=true]{color:var(--color-ok);background:var(--color-ok-soft)}
+.pilot-win svg{margin:auto;width:8rem}
+.sky-burst{position:absolute;inset:0;pointer-events:none;overflow:clip;overflow-clip-margin:55px;z-index:3}
+.sky-burst i{position:absolute;top:50%;left:50%;opacity:0;background:#ffc131;width:8px;height:13px;border-radius:3px}
+.sky-burst i:nth-child(3n){background:#1dd4ac}
+.sky-burst i:nth-child(3n+1){background:#a177ff;border-radius:50%}
+.sky-burst i:nth-child(4n){background:#ff7763}
+.flight{display:grid;gap:.85rem;background:linear-gradient(135deg,var(--color-violet-soft),var(--color-card));padding:clamp(1rem,3vw,1.6rem);border-radius:1.6rem;min-width:0;grid-template-columns:minmax(0,1fr)}
+.flight-title,.flight-stage,.flight-buttons,.tiles,.trail-sign{display:flex;align-items:center;gap:.55rem}
+.flight-title{justify-content:space-between}
+.flight-title svg{width:23%;max-width:6.8rem;flex:none}
+.flight-title small{color:var(--color-violet);font-weight:900;letter-spacing:.05em}
+.day-view .flight h2{font-size:1.65rem;margin-top:.35rem}
+.flight-stage{justify-content:space-between;position:relative;isolation:isolate}
+.flight-stage:before{content:"";width:100%;height:5px;position:absolute;background:var(--color-line);z-index:-1}
+.flight-stage span{width:2rem;height:2rem;display:grid;place-items:center;border-radius:50%;background:var(--color-card);border:2px solid var(--color-line);font-weight:900}
+.flight-stage [data-clear=true]{background:#ffcf53;color:#763900;border-color:#f4a52b}
+.flight-buttons,.tiles{flex-wrap:wrap;row-gap:.75rem}
+.tiles button,.flight-buttons button:not(:first-child){padding:.45rem .68rem;border-radius:.78rem;min-height:44px;background:var(--color-card);border:2px solid var(--color-line);box-shadow:0 3px var(--color-line);font-weight:800;cursor:pointer;max-width:100%}
+.tiles:not(.answer) button:disabled{visibility:hidden}
+.tiles.answer{padding:.75rem;border:2px dashed var(--color-violet);border-radius:1rem;min-height:5rem}
+.flight-buttons button:disabled{opacity:.55;cursor:default}
+.flight-medal b{display:grid;place-items:center;border-radius:50%;background:#ffdb57;border:6px solid #ffb52a;color:#a34a13;font-size:2.5rem;width:5rem;height:5rem;margin:.5rem auto;box-shadow:0 5px #e89928}
+.trail-sign{background:linear-gradient(120deg,#126188,#0c8887);border-radius:1.6rem;color:white;padding:1.2rem;gap:1rem;box-shadow:0 5px #115474}
+.trail-sign svg{width:min(25%,8rem)}
+.trail-sign div{flex:1;min-width:0}
+.trail-sign progress{display:block;accent-color:#ffd044;width:100%;margin:.5rem 0}
+.trail-sign a{font-size:.9rem;padding:.55rem .85rem;background:#ffda69;color:#423116;box-shadow:0 4px #eead26}
+.sky-trail{max-width:46rem;width:100%;margin:1rem auto;display:grid;gap:1.3rem;position:relative;padding-left:5rem}
+.sky-trail:before{content:"";position:absolute;inset:1rem auto 1rem 2.25rem;border-left:.55rem dotted color-mix(in srgb,var(--color-teal) 33%,var(--color-line))}
+.sky-trail .kit-card{position:relative;padding:1rem;scroll-margin:25vh;min-width:0}
+.trail-node{position:absolute;left:-4.5rem;top:calc(50% - 1.75rem);width:3.5rem;height:3.5rem;background:#e3eaf1;color:#49637a;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;font-weight:950;box-shadow:0 6px #a0b4c8,inset 0 4px #ffffff60}
+.path-open .trail-node{background:#087e79;color:white;box-shadow:0 6px #075d62,inset 0 4px #ffffff50}
+.path-passed .trail-node{background:#ffcd3c;color:#844715;box-shadow:0 6px #ec9528,inset 0 4px #ffffff80}
+.sky-trail .path-locked{opacity:1;background:var(--color-paper)}
+.sky-trail #next-stop{border-color:var(--color-teal);box-shadow:0 5px var(--color-teal);background:var(--color-foam)}
+#next-stop .trail-node:after{content:"";position:absolute;inset:-.45rem;border:3px dashed var(--color-teal);border-radius:50%}
+@media(max-width:850px){
+ .landing-port{padding-bottom:220px}
+ .landing-port .port-copy{max-width:100%;text-align:center}
+ .landing-port p{margin:auto}
+ .landing-port:before{background:linear-gradient(#e0f9ff calc(100% - 245px),transparent calc(100% - 175px))}
+ .sky-scene{width:100%;inset:auto 0 0;height:240px}
+ .sky-scene .sky-pilot{left:50%;translate:-50%;height:82%;width:auto}
+}
+@media(max-width:480px){
+ .sky-trail{padding-left:3.6rem}
+ .sky-trail:before{left:1.2rem}
+ .trail-node{width:2.5rem;height:2.5rem;left:-3.5rem;font-size:1rem;top:calc(50% - 1.25rem)}
+ .sky-trail .kit-card{padding:.7rem}
+ .landing-port .port-copy h1{font-size:1.9rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ .sky-pilot{animation:sky-hover 3.7s ease-in-out infinite}
+ .pilot-wave{animation:sky-wave 3.7s ease-in-out infinite}
+ .pilot-blink{animation:sky-blink 4.6s infinite}
+ .sky-cloud{animation:sky-drift 12s ease-in-out infinite alternate}
+ .sky-burst i{animation:sky-pop .87s var(--delay) cubic-bezier(.14,.7,.35,1) both}
+ .sky-feedback,.tiles.answer button,.flight-medal b,.study-card>.mt-4{animation:sky-enter .32s cubic-bezier(.16,.9,.28,1.32)}
+ #next-stop .trail-node:after{animation:sky-spin 20s linear infinite}
+ :is(.flight button,.kit-press,.harbor-start,.trail-sign a,.skill-dock a,.sky-trail a){transition:transform .15s,filter .15s}
+ :is(.flight button,.kit-press,.harbor-start,.trail-sign a,.skill-dock a,.sky-trail a):not(:disabled):hover{transform:translateY(-2px);filter:brightness(1.06)}
+ :is(.flight button,.kit-press,.harbor-start,.trail-sign a,.skill-dock a,.sky-trail a):not(:disabled):active{transform:translateY(3px) scale(.98)}
+ @keyframes sky-hover{50%{transform:translateY(-7px) rotate(3deg)}}
+ @keyframes sky-wave{10%,30%{transform:rotate(-16deg)}20%,40%{transform:rotate(10deg)}}
+ @keyframes sky-blink{0%,43%,48%,100%{transform:scaleY(1)}45%{transform:scaleY(.08)}}
+ @keyframes sky-drift{to{transform:translateX(40px)}}
+ @keyframes sky-pop{0%{opacity:1;transform:rotate(var(--angle))}60%{opacity:1}100%{opacity:0;transform:rotate(var(--angle)) translateY(var(--reach)) rotate(230deg)}}
+ @keyframes sky-enter{from{opacity:0;transform:translateY(6px) scale(.96)}}
+ @keyframes sky-spin{to{transform:rotate(1turn)}}
+}
+.sky-scene{mask-image:linear-gradient(to right,transparent,#000 22%)}
+.postcard-pilot{width:16%;position:absolute;right:21%;bottom:7%;transform:rotate(-9deg);pointer-events:none}
+.postcard-replies p{position:relative}
+.day-port{box-shadow:0 6px #0c303d}
+.day-port .port-actions button:nth-child(2){box-shadow:0 4px #d59e54}
+.day-view .port-welcome{background:var(--color-sky-soft);border:2px solid color-mix(in srgb,var(--color-sky) 18%,transparent);color:var(--color-ink)}
+@media(max-width:850px){
+ .sky-scene{mask-image:none}
+ .postcard-pilot{height:145px;bottom:3%;left:6%;width:auto}
+ .postcard-pilot svg{height:100%}
+}
+@media(max-width:550px){
+ .postcard-pilot{height:105px;left:4%}
+ .day-port .port-actions{row-gap:12px}
+}

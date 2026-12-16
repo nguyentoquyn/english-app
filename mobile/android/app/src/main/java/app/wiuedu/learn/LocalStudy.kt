@@ -383,7 +383,9 @@ private fun Home(activity: MainActivity, pack: CoursePack, revision: Int, bump: 
         Line("Chuỗi ${data.streak} ngày · ${data.minutes} / ${data.goal} phút · ${data.mistakeCount} câu sai") {
             open(Page.Mistakes)
         }
+        DailyArcade(activity,data.keyId,revision,bump)
         SessionPanel(activity,data.keyId,data.recommended,data.due,data.mistakeCount,data.nextTitle,data.nextId,data.resumed,open)
+        PhrasePanel(activity,data.keyId)
         RecallPanel(activity,pack,data.keyId,revision)
         if (data.canFreeze) {
             Quiet("Bảo vệ hôm qua (${data.freezes} lượt)") {

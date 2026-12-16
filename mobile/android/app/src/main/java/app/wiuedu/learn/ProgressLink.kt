@@ -32,6 +32,12 @@ private suspend fun reconcile(context:Context, store:ProgressDb,sessionOnly:Bool
     val link=JSONObject(binding)
     require(server==link.getString("server"))
     val owner=link.getString("owner")
+    if(!sessionOnly){
+        val packet=JSONObject().put("owner",owner).put("phrasesOnly",true).put("phrases",PhraseBook.read(context,profile))
+        val reply=exchange(endpoint(server),packet)
+        require(reply.getString("owner")==owner && prefs.getBoolean("on:$key",false))
+        PhraseBook.merge(context,profile,reply.getJSONArray("phrases"))
+    }
     val plans=context.getSharedPreferences("daily-plan-v1",0)
     val planKey="plan:"+profile
     val local=plans.getString(planKey,null)
@@ -124,7 +130,7 @@ internal fun ProgressLink(activity:MainActivity, revision:Int, bump:()->Unit){
     }
     Line("$xp XP · "+if(busy) "Đang kết nối…" else if(enabled) "Đồng bộ ngay" else "Liên kết tiến độ web",!busy){runSync(false)}
     account?.let {
-        Body("Hợp nhất lịch sử thi, điểm bài học, XP, huy hiệu và lịch ôn với "+it.getString("name")+" trên "+it.getString("server")+". Hồ sơ này sẽ gắn với tài khoản đó.")
+        Body("Hợp nhất lịch sử thi, điểm bài học, XP, huy hiệu, Sổ luyện câu và lịch ôn với "+it.getString("name")+" trên "+it.getString("server")+". Hồ sơ này sẽ gắn với tài khoản đó.")
         Tap("Xác nhận và bật đồng bộ nền",true,enabled=!busy){runSync(true)}
         Line("Hủy",!busy){account=null}
     }

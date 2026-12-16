@@ -1,5 +1,5 @@
 import {flush} from "./offline-db.js"
-const version="wiu-static-16"
+const version="wiu-static-17"
 const files=[...Array.from({length:54},(_,i)=>"/toeic-photos/"+i+".jpg"),"/offline-order.js","/manifest.webmanifest","/install-icon?size=192","/install-icon?size=512","/lab/index.html","/lab/chat.js","/lab/runtime.js","/lab/runtime.wasm","/lab/license.txt","/offline.html","/offline.js","/offline-db.js","/offline-grade.js","/offline-fsrs.js","/offline-skills.js","/offline-recall.js","/offline-audio.js","/offline-tutor.js","/offline-tutor-data.js"]
 self.addEventListener("install",event=>event.waitUntil(
   caches.open(version).then(cache=>cache.addAll(files.map(path=>new Request(path,{cache:"reload"})))).then(()=>self.skipWaiting())

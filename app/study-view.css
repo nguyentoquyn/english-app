@@ -66,3 +66,19 @@ html:has(.phrase-lab[open],.launch-modal[open]){overflow:hidden}
 }
 
 .study-view :is(.answer-vi,.prompt-word,.prompt-ask,.line-now){line-height:1.45;letter-spacing:normal;text-wrap:pretty}
+
+.phrase-count{border-radius:1rem;min-width:1.55rem;padding:.1rem .3rem;background:var(--color-teal-deep);color:var(--color-card);font-variant-numeric:tabular-nums}
+.phrase-sync{display:flex;align-items:center;justify-content:space-between;gap:.5rem;color:var(--color-teal-deep)}
+.phrase-lab .week-review strong{display:block;padding:0;font-size:1rem;background:none}
+.phrase-lab .week-review div{display:grid;grid-template-columns:repeat(auto-fit,minmax(2.4rem,1fr));gap:.2rem;margin-top:.6rem}
+.launch-pad .week-review button{display:grid;gap:0;padding:.35rem .1rem;border-radius:.65rem}
+.week-review button small{font-size:.69rem}
+.week-review button b{margin:0}
+.launch-pad .phrase-lab{width:min(95vw,34rem)}
+.launch-pad .phrase-lab article{border-inline-start:4px solid var(--color-teal)}
+@media(max-width:520px){.phrase-lab .week-review div{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.day-panel.phrase-summary{background:radial-gradient(circle at 95% 5%,var(--color-foam) 15%,transparent 15.5%),linear-gradient(135deg,var(--color-card),var(--color-sky-soft));display:grid;gap:.45rem}
+.phrase-summary strong{font:650 1.35rem/1.5 var(--font-serif)}
+.phrase-summary p,.phrase-summary small{color:var(--color-muted)}
+.phrase-summary button{background:var(--color-teal-deep);color:var(--color-card);min-height:44px;border-radius:1rem;margin-top:.5rem;cursor:pointer;font-weight:700}

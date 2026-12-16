@@ -1,6 +1,14 @@
 package app.wiuedu.learn
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.runtime.remember
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.ui.draw.scale
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -225,7 +233,7 @@ internal fun Title(text: String, size: Int = 28) {
 internal fun Body(text: String, muted: Boolean = false) {
     val scale = LocalLook.current.scale
     val color = if (muted) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onBackground
-    Text(text, fontFamily = BodyFont, fontSize = (16 * scale).sp, color = color)
+    Text(text, fontFamily = BodyFont, fontSize = (16 * scale).sp, lineHeight=(25 * scale).sp, color = color)
 }
 
 @Composable
@@ -239,11 +247,16 @@ internal fun Tap(
 ) {
     val look = LocalLook.current
     val foam = if (look.dark) FoamDark else Foam
+    val interactions = remember { MutableInteractionSource() }
+    val pressed = interactions.collectIsPressedAsState().value
+    val zoom = animateFloatAsState(if(pressed) .956f else 1f,label="press")
     Button(
+        interactionSource = interactions,
+        elevation = ButtonDefaults.buttonElevation(defaultElevation=4.dp,pressedElevation=0.dp),
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier.then(if (fill) Modifier.fillMaxWidth() else Modifier).heightIn(min = 48.dp),
-        shape = RoundedCornerShape(999.dp),
+        modifier = modifier.scale(zoom.value).then(if (fill) Modifier.fillMaxWidth() else Modifier).heightIn(min = 48.dp),
+        shape = RoundedCornerShape(17.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = if (primary) Teal else foam,
             contentColor = if (primary) White else MaterialTheme.colorScheme.onBackground,
@@ -285,8 +298,10 @@ internal fun Line(label: String, enabled: Boolean = true, onClick: (() -> Unit)?
         label,
         modifier = Modifier
             .fillMaxWidth()
+            .then(if(onClick!=null) Modifier.clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surface)
+                .border(2.dp,if(LocalLook.current.dark) FoamDark else Color(0xFFDCE8EF),RoundedCornerShape(18.dp)) else Modifier)
             .then(if (enabled && onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(vertical = 14.dp),
+            .padding(horizontal=if(onClick==null) 0.dp else 14.dp,vertical = 14.dp),
         fontFamily = BodyFont,
         fontSize = (16 * scale).sp,
         color = color,

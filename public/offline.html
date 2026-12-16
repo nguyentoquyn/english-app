@@ -10,6 +10,15 @@ input,button,textarea,select,label{display:block;padding:12px 16px;border-radius
 button,label,summary{cursor:pointer}button:hover,label:has(:checked){background:#ddf7ef}button.primary{background:#126657;color:white;font-weight:650}
 textarea,select,progress{width:100%;accent-color:#127460}small,#status{font-size:.93rem;color:#43675f}output{display:block;color:#9a421f}
 [hidden]{display:none!important}audio{max-width:100%}summary{padding:10px 0;font-weight:600}.skills-lab strong,.skills-lab small{display:block}
+body{background:linear-gradient(#d5f5ff,#ecf7ff 26rem,#f8fafc);font-family:"Segoe UI",system-ui,sans-serif}
+header{padding:1rem;background:#165670;color:white;border-radius:1.4rem;box-shadow:0 5px #0d405a;margin-bottom:1rem}
+header a{color:white;text-decoration:none;font-weight:850}header a:first-child:before{content:"✦ ";color:#ffd25c}
+main{border:2px solid #d6e4ee;box-shadow:0 6px #d6e4ee}
+button:not(:disabled){cursor:pointer;box-shadow:0 4px #b8d5de;font-weight:750}
+nav #retry{background:#6241d6;color:white;box-shadow:0 4px #382295;border:none}
+h1,h2{line-height:1.4;font-weight:850;color:#164868}
+article{border:2px solid #d6e4ee;border-radius:18px;padding:14px;margin:16px 0;box-shadow:0 4px #e2ecf2}
+@media(prefers-reduced-motion:no-preference){button{transition:transform .14s}button:active{transform:translateY(3px)}}
 </style>
 <header><a href="/offline.html">Bài đã tải</a><a href="/hom-nay">Hôm nay ↗</a></header>
 <nav><span role="status" id="status"></span><button id="retry">Đồng bộ</button></nav>

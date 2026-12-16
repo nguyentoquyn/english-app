@@ -1,3 +1,4 @@
+import {Pilot} from "@/components/sky";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isUnitUnlocked, unitsForTrack } from "@/content/course";
@@ -21,6 +22,8 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
   const passed = passedIds(user.session.user.id);
   const scores = new Map(progressRows(user.session.user.id).map((row) => [row.unitId, row]));
   const list = unitsForTrack(track);
+  const target=list.find(u=>!passed.has(u.id)&&isUnitUnlocked(u.id,track,user.profile.startUnitId,passed));
+  const count=list.filter(u=>passed.has(u.id)).length;
   return (
     <div className="grid gap-4">
       <div>
@@ -28,8 +31,13 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
         <p className="mt-2 text-sm leading-6 text-muted">{info?.desc}</p>
         <p className="mt-2 text-sm leading-6">Bấm bài đang mở. Bài mờ chờ bài trước đạt 80%.</p>
       </div>
-      <div className="grid gap-2">
-        {list.map((unit) => {
+      <section className="trail-sign">
+        <Pilot/><div><b>Hành trình của bạn · {count}/{list.length} bài</b>
+        <progress aria-label="Số bài đã qua" value={count} max={list.length||1}/>
+        {target?<Link href={"#next-stop"}>Tới bài tiếp theo ↓</Link>:<Link href="/lo-trinh">Xem các lộ trình →</Link>}</div>
+      </section>
+      <div className="sky-trail">
+        {list.map((unit,i) => {
           const open = isUnitUnlocked(unit.id, track, user.profile.startUnitId, passed);
           const row = scores.get(unit.id);
           const passedUnit = row?.status === "passed";
@@ -37,7 +45,8 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
           const state = row?.status === "passed" ? `Đã qua ${row.score}%` : open ? "Đang mở" : "Khóa";
           const body = (
             <>
-              <div className="flex items-center justify-between gap-3">
+              <span className="trail-node" aria-hidden>{passedUnit?"★":i+1}</span>
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="min-w-0 whitespace-normal leading-relaxed font-semibold">
                   <span className={`mr-2 inline-block h-2.5 w-2.5 rounded-full align-middle ${passedUnit ? "bg-ok" : open ? "bg-teal" : "bg-line"}`} />
                   {unit.level} · {unit.titleVi}
@@ -48,7 +57,7 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
             </>
           );
           return open ? (
-            <Link key={unit.id} href={`/bai/${unit.id}`} className={`kit-card rounded-2xl px-3 py-2 ${edge}`}>
+            <Link id={target===unit?"next-stop":undefined} key={unit.id} href={`/bai/${unit.id}`} className={`kit-card rounded-2xl px-3 py-2 ${edge}`}>
               {body}
             </Link>
           ) : (

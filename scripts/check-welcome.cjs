@@ -6,11 +6,49 @@ module.exports=async(page,base)=>{
  await shot('welcome-wide')
  await page.getByText('Học ngay miễn phí →').click()
  await page.waitForURL('**/hom-nay')
+ await page.locator('.phrase-summary button').click()
+ await page.locator('.phrase-lab').getByText('Danh sách').click()
+ assert.equal(await page.locator('.week-review button').count(),7)
+ await page.keyboard.press('Escape')
  await page.getByText("Chọn lời đáp").click()
  await page.locator('.postcard-replies button').first().click()
  await page.locator('.postcard-replies p').waitFor()
  await page.getByText('Câu khác →').click()
  await shot('day-wide')
+ const game=page.locator('.flight')
+ await game.locator('.takeoff').click()
+ const samples=require('../mobile/android/app/src/main/assets/phrases.json')
+ for(let round=0;round<3;round++){
+   const vi=await game.locator('p').innerText()
+   const phrase=samples.find(p=>p.vi===vi)
+   for(const word of phrase.en.split(' '))await game.locator('.tiles:not(.answer)').getByRole('button',{name:word,exact:true,disabled:false}).first().click()
+   await game.getByText('Kiểm tra',{exact:true}).click()
+   await game.getByText(round===2?'Xem huy hiệu':'Câu tiếp theo',{exact:false}).click()
+ }
+ await game.locator('.flight-medal').waitFor()
+ const quests=page.locator('.quests')
+ await quests.locator('.quest-options button').first().click()
+ const columns=quests.locator('.quest-grid>div')
+ for(let i=0;i<4;i++){
+   await columns.first().locator('button').nth(i).click()
+   await columns.last().locator('button').nth([1,3,0,2][i]).click()
+ }
+ await quests.locator('.flight-medal').waitFor()
+ await quests.locator('.quest-options button').nth(1).click()
+ for(let round=0;round<3;round++){
+   const prompt=await quests.locator('.quest-round p').first().innerText()
+   for(let i=0;i<4;i++){
+     await quests.locator('.quest-grid button').nth(i).click()
+     if(await quests.locator('.flight-medal').count()||await quests.locator('.quest-round p').first().innerText()!==prompt)break
+   }
+ }
+ await quests.getByText(/Đã nhận 45 XP/).waitFor()
+ await quests.screenshot({path:require('os').tmpdir()+'/quest-result.png'})
+
+ await page.emulateMedia({reducedMotion:'no-preference'})
+ assert.ok(await page.locator('.postcard-pilot .sky-pilot').evaluate(el=>el.getAnimations().length>0))
+ await page.emulateMedia({reducedMotion:'reduce'})
+ assert.equal(await page.locator('.postcard-pilot .sky-pilot').evaluate(el=>el.getAnimations().length),0)
  await page.keyboard.press('Control+k')
  await page.getByRole("searchbox").fill("ngu phap")
  await page.getByRole('button',{name:'Ghim Ngữ pháp'}).click()
@@ -21,6 +59,7 @@ module.exports=async(page,base)=>{
  await page.setViewportSize({width:390,height:844})
  await page.locator('.day-port h2').waitFor()
  await page.evaluate(()=>document.fonts.ready.then(()=>true))
+ await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}))
  await shot('day-narrow')
  assert.deepEqual(await page.evaluate(()=>Promise.all(["Nunito Sans Variable","Literata Variable"].map(async family=>
    (await document.fonts.load('600 21px "'+family+'"',"Học tiếng Việt ễ ữ ệ Đ")).length>0
@@ -59,6 +98,21 @@ module.exports=async(page,base)=>{
  await lab.locator('article').getByText(/Cần ôn lại/).waitFor()
  await page.evaluate(()=>document.documentElement.dataset.font="xl")
  assert.equal(await lab.evaluate(e=>e.scrollWidth-e.clientWidth),0)
+ const synced=page.waitForResponse(r=>r.url().endsWith('/api/progress-sync')&&r.request().postData()?.includes('Trời mưa rồi.')&&r.ok())
+ await lab.getByText('Đồng bộ',{exact:true}).click()
+ await synced
+ await lab.getByText(/Đã kết nối/).waitFor()
+ await page.keyboard.press('Escape')
+ await page.goto('about:blank')
+ await page.addInitScript(()=>{if(location.pathname==='/so-tu'&&!sessionStorage.getItem('simulated-device')){
+   for(const key of Object.keys(localStorage))if(key.startsWith('wiu-phrases-'))localStorage.removeItem(key)
+   sessionStorage.setItem('simulated-device','1')
+ }})
+ await page.goto(base+'/so-tu')
+ await page.waitForFunction(()=>Object.keys(localStorage).some(k=>k.endsWith('-v2')&&localStorage[k].includes('Trời mưa rồi.')))
+ await page.getByText('✦ Luyện câu').click()
+ await lab.getByText('Danh sách').click()
+ await lab.locator('article').filter({hasText:'Trời mưa rồi.'}).getByText(/Cần ôn lại/).waitFor()
  await page.keyboard.press('Escape')
  for(const path of ['gia-su','ngu-phap','tu-vung','phu-de','tam','noi-dung','thi','noi','luyen','doc-rieng','bat-dau','lo-trinh','kham-pha','them','nghe','doc','viet','tien-bo','toeic','so-tu','on-tap']){
    assert.equal((await page.goto(base+'/'+path)).status(),200,path)
@@ -66,6 +120,12 @@ module.exports=async(page,base)=>{
    await page.evaluate(()=>document.fonts.ready.then(()=>true))
    const width=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
    assert.equal(width,0,path)
+   if(path==='lo-trinh'){
+     await page.locator('.track-link').first().click()
+     await page.locator('.sky-trail .trail-node').first().waitFor()
+     await shot('trail-xl')
+     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)
+   }
    if(['doc','nghe'].includes(path)){
      const link=page.locator('.skill-library a').first()
      const href=await link.getAttribute('href')

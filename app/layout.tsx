@@ -6,6 +6,8 @@ import "./workspace.css";
 import "./motion.css";
 import "./harbor.css";
 import "./study-view.css";
+import "./sky.css";
+import "./quests.css";
 import { AssistantRoot } from "@/components/assistant";
 import { appearanceOf } from "@/lib/prefs";
 import { requireUser } from "@/lib/session";

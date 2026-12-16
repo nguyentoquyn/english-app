@@ -1,4 +1,5 @@
 "use client";
+import {Pilot,Sparkles} from "./sky";
 import {useState} from "react";
 import Link from "next/link";
 import {Harbor} from "./harbor";
@@ -25,7 +26,7 @@ export function DailyPostcard({day,uk}:{day:string;uk:boolean}){
  const index=(Math.floor(Date.parse(day+"T00:00:00Z")/86400000)+turn)%scenes.length;
  const [place,line,a,b,correct,note]=scenes[index];
  return <section className="harbor day-port" data-sky={index%4} aria-label="Giao tiếp mỗi ngày">
-   <Harbor/>
+   <Harbor/><div className="postcard-pilot"><Pilot/></div>
    <div className="port-copy">
     <small>GIAO TIẾP　/　{place}</small>
     <h2 lang="en">{line}</h2>
@@ -35,7 +36,7 @@ export function DailyPostcard({day,uk}:{day:string;uk:boolean}){
      <button onClick={()=>{next((turn+1)%scenes.length);pick(null);explain(false)}}>Câu khác →</button>
     </div>
     {hint&&<div className="postcard-replies">{[a,b].map((s,i)=><button key={s} lang="en" aria-pressed={answer===i} onClick={()=>pick(i)}>{answer!==null&&i===correct?"✓ ":i?"B　":"A　"}{s}</button>)}
-    <p role="status">{answer!==null&&(answer===correct?"Đúng rồi! ":"Thử lại nhé. ")+note}</p></div>}
+    <p role="status">{answer===correct&&<Sparkles/>}{answer!==null&&(answer===correct?"Đúng rồi! ":"Thử lại nhé. ")+note}</p></div>}
    </div>
    <Link className="port-caption" href="/gia-su">Luyện hội thoại ↗</Link>
   </section>

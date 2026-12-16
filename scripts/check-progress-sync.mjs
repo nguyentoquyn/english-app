@@ -13,6 +13,19 @@ const send=async (body,status=200)=>{
 const {owner}=await send({read:true});
 assert.ok(owner);
 const now=Date.now();
+const phrase={en:"I’m ready.",vi:"Tôi đã sẵn sàng.",at:now-200,deleted:false,reviewed:0,level:0,due:0};
+const packet=(...phrases)=>({owner,phrasesOnly:true,phrases});
+await send({...packet(phrase),owner:"other"},403);
+await send(packet({...phrase,level:10}),400);
+await send(packet(phrase));
+const edit={...phrase,at:now-100,vi:"Tôi sẵn sàng."};
+const graded={...phrase,en:"I'm ready",reviewed:now,level:1,due:now+86400000};
+await send(packet(edit));
+const both=(await send(packet(graded))).phrases;
+assert.deepEqual(both,[{...edit,reviewed:now,level:1,due:graded.due}]);
+await send(packet({...edit,at:now,deleted:true}));
+assert.equal((await send(packet(graded))).phrases[0].deleted,true);
+console.log("Phrase sync, ownership, concurrent review and offline deletion passed");
 const attempt={score:90,total:10,correct:9};
 const payload={owner,events:[{id:crypto.randomUUID(),xp:10,skill:"grammar",day:new Date().toISOString().slice(0,10),seconds:15,createdAt:now,correct:true}],
   mocks:[{...attempt,id:crypto.randomUUID(),detail:JSON.stringify([{id:"q1",correct:true}]),paperId:"example",title:"A1",seconds:30,createdAt:now}],
@@ -82,3 +95,27 @@ assert.deepEqual(delta.events.map(e=>e.id),[late.id]);
 assert.equal((await send({...pageRequest,after:delta.after})).events.length,0);
 await send({...pageRequest,after:-1},400);
 console.log("Paged sync, interrupted replay and older timestamps passed");
+
+const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Ho_Chi_Minh"}).format(new Date());
+const mission={owner,questsOnly:true,wins:["pairs","flight","gap"].map(id=>({day:today,id}))};
+const before=await send({...mission,wins:[]});
+const [one,two]=await Promise.all([send(mission),send(mission)]);
+assert.equal(one.xp,before.xp+45);
+assert.equal(two.xp,one.xp);
+const android=await send({...payload,events:[],badges:[]});
+assert.equal(android.events.filter(e=>e.skill==="quest").length,4);
+assert.ok(android.badges.some(b=>b.badgeId==="daily"));
+await send({...mission,owner:"different"},403);
+console.log("Daily awards delivered once and included in Android sync");
+
+const previous=new Date(Date.parse(today)-86400000).toISOString().slice(0,10);
+const offlineWins=["pairs","flight"].map(itemKey=>({id:"local-quest:"+previous+":"+itemKey,day:previous,skill:"quest",itemKey,xp:10,seconds:0,createdAt:now-86400000}));
+const offline={...payload,events:offlineWins,badges:[]};
+await send({...mission,wins:[{id:"gap",day:previous},{id:"pairs",day:previous}]});
+await send(offline);
+const overlap=await send(offline);
+const awards=overlap.events.filter(e=>e.skill==="quest"&&e.day===previous);
+assert.equal(awards.length,4);
+assert.equal(awards.reduce((sum,e)=>sum+e.xp,0),45);
+assert.equal((await send({...mission,wins:[]})).xp,before.xp+90);
+console.log("Android offline + web overlap and full-day bonus passed");

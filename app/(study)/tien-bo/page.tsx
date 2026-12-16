@@ -99,7 +99,7 @@ export default async function ProgressPage() {
       </section>
       <section className={panelClass}>
         <h2 className="font-serif text-2xl"><StudyIcon name="medal"/> Huy hiệu</h2>
-        <ul className="mt-3 grid gap-2">
+        <ul className="mt-3 grid gap-2 badge-shelf">
           {BADGES.map((badge) => (
             <li key={badge.id} className={`rounded-2xl px-3 py-2 text-sm ${earned.has(badge.id) ? "bg-foam" : "bg-paper text-muted"}`}>
               <p className="font-semibold"><StudyIcon name={earned.has(badge.id)?"medal":"target"} size={20}/> {badge.name}</p>

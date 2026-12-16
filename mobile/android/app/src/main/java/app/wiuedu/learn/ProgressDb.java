@@ -702,6 +702,31 @@ public class ProgressDb {
         }
     }
 
+    List<String> questWins(String day) {
+        List<String> wins=new ArrayList<>();
+        try(Cursor c=db.rawQuery("SELECT DISTINCT itemKey FROM study_event WHERE skill='quest' AND day=?",new String[]{day})){
+            while(c.moveToNext()) wins.add(c.getString(0));
+        }
+        return wins;
+    }
+
+    private void awardQuest(String day,String game) {
+        if(questWins(day).contains(game))return;
+        db.execSQL("INSERT OR IGNORE INTO study_event VALUES(?,?,'quest',?,NULL,?,0,?)",
+            new Object[]{"local-quest:"+day+":"+game,day,game,game.equals("daily")?15:10,System.currentTimeMillis()});
+        grant(game);
+    }
+
+    void completeQuest(String profile,String day,String game) {
+        db.beginTransaction();
+        try {
+            if(!profile.equals(readProfile().keyId)) throw new IllegalStateException();
+            awardQuest(day,game);
+            if(questWins(day).containsAll(java.util.Arrays.asList("flight","pairs","gap")))awardQuest(day,"daily");
+            db.setTransactionSuccessful();
+        } finally {db.endTransaction();}
+    }
+
     long xpTotal() {
         return android.database.DatabaseUtils.longForQuery(db,"SELECT coalesce(sum(xp),0) FROM study_event",null);
     }
@@ -716,6 +741,7 @@ public class ProgressDb {
                     JSONObject r=list.getJSONObject(i);
                     switch(group){
                         case "events":
+                            if("quest".equals(r.optString("skill")) && questWins(r.getString("day")).contains(r.optString("itemKey")))break;
                             db.execSQL("INSERT OR IGNORE INTO study_event VALUES(?,?,?,?,?,?,?,?)",new Object[]{
                                 r.getString("id"),r.getString("day"),r.getString("skill"),r.isNull("itemKey")?"":r.getString("itemKey"),
                                 r.isNull("correct")?null:r.getInt("correct"),r.getInt("xp"),r.getInt("seconds"),r.getLong("createdAt")});

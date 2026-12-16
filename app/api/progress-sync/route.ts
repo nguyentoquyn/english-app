@@ -1,3 +1,5 @@
+import {studyDay,shiftDay} from "@/lib/time";
+import {mergeBook,normalize,type Entry} from "@/lib/phrase-book";
 import {newer,type Wire} from "@/lib/session-wire";
 import { z } from "zod";
 import { requireUser } from "@/lib/session";
@@ -12,7 +14,7 @@ const schema=z.object({
   events:z.array(z.object({id,day:z.iso.date(),skill:id,itemKey:id.optional(),correct:z.boolean().optional(),
     xp:count.max(100),seconds:count,createdAt:date})),
   mocks:z.array(result.extend({id,paperId:id,detail:z.string().refine(value=>{try{return Array.isArray(JSON.parse(value))}catch{return false}}).default("[]"),title:z.string().max(500),seconds:count,createdAt:date})),
-  badges:z.array(z.object({badgeId:z.enum(["placement","lesson","streak7","words50","speak","write","dictation","checkpoint","mock"]),earnedAt:date})),
+  badges:z.array(z.object({badgeId:z.enum(["placement","lesson","streak7","words50","speak","write","dictation","checkpoint","mock","flight","pairs","gap","daily"]),earnedAt:date})),
   cards:z.array(z.object({wordKey:id,due:date,stability:z.number().nonnegative(),difficulty:z.number().nonnegative(),
     scheduledDays:z.number().nonnegative(),learningSteps:count,reps:count,lapses:count,state:count.max(3),lastReview:date.optional()})),
   progress:z.array(result.extend({unitId:id,status:z.enum(["passed","started"]),updatedAt:date}))
@@ -30,6 +32,44 @@ export async function POST(request:Request){
   try{ body=JSON.parse(raw) }catch{return fail(400)}
   if(body?.read===true) return Response.json({owner,name:user.profile.displayName});
   if(body?.owner!==owner) return fail(403);
+      const insert=db.prepare("INSERT OR IGNORE INTO study_event(id,userId,day,skill,itemKey,correct,xp,seconds,createdAt) VALUES(?,?,?,'quest',?,NULL,?,0,?)");
+      const grant=db.prepare("INSERT OR IGNORE INTO badge(userId,badgeId,earnedAt) VALUES (?,?,?)");
+      const read=db.prepare("SELECT DISTINCT itemKey FROM study_event WHERE userId=? AND day=? AND skill='quest' AND itemKey IN ('flight','pairs','gap')");
+      function award(id:string,day:string,xp:number){
+        const time=Date.now();
+        insert.run("quest:"+owner+":"+day+":"+id,owner,day,id,xp,time);
+        grant.run(owner,id,time);
+      }
+  if(body.questsOnly===true){
+    const today=studyDay();
+    const parsed=z.array(z.object({id:z.enum(["flight","pairs","gap"]),day:z.iso.date().refine(d=>d<=today&&d>=shiftDay(today,-90))})).max(300).safeParse(body.wins);
+    if(!parsed.success)return fail(400);
+    return Response.json(db.transaction(()=>{
+      for(const win of parsed.data){
+        award(win.id,win.day,10);
+        if(read.all(owner,win.day).length===3)award("daily",win.day,15);
+      }
+      const wins=(read.all(owner,today) as {itemKey:string}[]).map(r=>r.itemKey);
+      return {owner,day:today,wins,...db.prepare("SELECT coalesce(sum(xp),0) AS xp FROM study_event WHERE userId=?").get(owner) as {xp:number}};
+    }).immediate());
+  }
+  if(body.phrasesOnly===true){
+    const stamp=count.max(Date.now()+300000);
+    const text=z.string().trim().min(1).max(300);
+    const parsed=z.array(z.object({en:text.refine(v=>!!normalize(v)),vi:text,at:stamp,
+      deleted:z.boolean(),reviewed:stamp,level:count.max(5),due:date})).max(5000).safeParse(body.phrases);
+    if(!parsed.success)return fail(400);
+    db.exec("CREATE TABLE IF NOT EXISTS phrase_book (owner TEXT PRIMARY KEY, payload TEXT NOT NULL)");
+    const phrases=db.transaction(()=>{
+      const row=db.prepare("SELECT payload FROM phrase_book WHERE owner=?").get(owner) as {payload:string}|undefined;
+      const book=mergeBook(row?JSON.parse(row.payload) as Entry[]:[],parsed.data);
+      if(book.length>5000)return null;
+      const data=JSON.stringify(book);
+      if(data!==row?.payload)db.prepare("INSERT OR REPLACE INTO phrase_book VALUES (?,?)").run(owner,data);
+      return book;
+    }).immediate();
+    return phrases?Response.json({owner,phrases}):fail(413);
+  }
   const wire=z.object({id:z.uuid(),started:z.int().positive().max(Date.now()+300000),position:count,
     done:z.boolean(),lesson:z.string().max(150),title:z.string().max(500),tasks:z.string().max(200)});
   const incoming=wire.nullish().safeParse(body.session);
@@ -57,7 +97,16 @@ export async function POST(request:Request){
   const data=parsed.data;
   const snapshot=db.transaction(()=>{
     const event=db.prepare("INSERT OR IGNORE INTO study_event(id,userId,day,skill,itemKey,correct,xp,seconds,createdAt) VALUES (?,?,?,?,?,?,?,?,?)");
-    for(const e of data.events) event.run(e.id,owner,e.day,e.skill,e.itemKey??null,e.correct===undefined?null:Number(e.correct),e.xp,e.seconds,e.createdAt);
+    for(const e of data.events){
+      if(e.skill==="quest"){
+        if(e.itemKey&&["pairs","gap","flight"].includes(e.itemKey)){
+          award(e.itemKey,e.day,10);
+          if(read.all(owner,e.day).length===3)award("daily",e.day,15);
+        }
+        continue;
+      }
+      event.run(e.id,owner,e.day,e.skill,e.itemKey??null,e.correct===undefined?null:Number(e.correct),e.xp,e.seconds,e.createdAt);
+    }
     const mock=db.prepare("INSERT OR IGNORE INTO mock_attempt(id,userId,paperId,title,correct,total,score,seconds,createdAt,detail) VALUES (?,?,?,?,?,?,?,?,?,?)");
     for(const m of data.mocks) if(m.correct<=m.total) mock.run(m.id,owner,m.paperId,m.title,m.correct,m.total,m.score,m.seconds,m.createdAt,m.detail);
     const badge=db.prepare("INSERT INTO badge VALUES (?,?,?) ON CONFLICT(userId,badgeId) DO UPDATE SET earnedAt=min(earnedAt,excluded.earnedAt)");

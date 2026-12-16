@@ -11,6 +11,7 @@ import { SoundToggle } from "@/components/sound-toggle";
 import { buttonClass, panelClass, ProgressBar, quietClass } from "@/components/ui";
 import { activityNote, gradeActivity } from "@/content/grade";
 import type { Accent, Activity } from "@/content/types";
+import {Sparkles,Pilot} from "./sky";
 import { buzz, playCue } from "@/lib/cue";
 import { finishCheckpoint, recordAnswer } from "@/lib/actions";
 
@@ -36,6 +37,7 @@ export function Player({
   onEngage?: () => void;
 }) {
   const [phase, setPhase] = useState<"practice" | "bridge" | "check" | "done">(activities.length ? "practice" : checkpoint.length ? "bridge" : "done");
+  const [combo,setCombo]=useState(0);
   const [index, setIndex] = useState(startIndex);
   const [draft, setDraft] = useState(initialDraft);
   const [result, setResult] = useState<Result | null>(null);
@@ -71,7 +73,7 @@ export function Player({
 
   const list = phase === "check" ? checkpoint : activities;
   const activity = list[index];
-  const left = Math.max(list.length - index, 0);
+  const left = Math.max(list.length - index - (result ? 1 : 0), 0);
 
   function resetClock() {
     started.current = Date.now();
@@ -95,6 +97,7 @@ export function Player({
     const graded = gradeActivity(current, now.draft);
     const local = { correct: graded.correct, expected: graded.expected, explain: activityNote(current) };
     setResult(local);
+    setCombo(n=>local.correct?n+1:0);
     if (now.phase === "practice") {
       setTally((prev) => ({
         correct: prev.correct + (local.correct ? 1 : 0),
@@ -246,6 +249,7 @@ export function Player({
     const wrong = resultCount.total - resultCount.correct;
     return (
       <section className={`${panelClass} ${summary?.passed || (!summary && tally.total > 0 && !tally.miss) ? "ring-2 ring-ok/50" : summary ? "ring-2 ring-amber/40" : ""}`}>
+        {percent>=80&&<div className="pilot-win"><Pilot/><Sparkles/></div>}
         <div className="result-overview">
           <div className="goal-ring" style={{background:`conic-gradient(var(--color-teal) ${percent}%, var(--color-foam) 0)`}}>
             <span>{percent}%</span>
@@ -328,8 +332,9 @@ export function Player({
         <p className="text-sm text-muted">{phase === "check" ? "Kiểm tra bài" : "Luyện"}</p>
         <div className="flex items-center"><SoundToggle />{phase==="practice" && <button type="button" disabled={pending} onClick={pausePractice} className="exit-lesson"><StudyIcon name="pause" size={16}/>Tạm dừng</button>}</div>
       </div>
-      <ProgressBar label={`Câu ${index+1} / ${list.length} · Còn ${left} câu`} value={list.length ? Math.round((index / list.length) * 100) : 0} />
-      <div className="mt-4">
+      <ProgressBar label={`Câu ${index+1} / ${list.length} · Còn ${left} câu`} value={list.length ? Math.round(((index+(result?1:0)) / list.length) * 100) : 0} />
+      {result&&<div className="sky-feedback" role="status" key={"feedback-"+activity.id} data-hit={result.correct}>{result.correct?<><Sparkles/>{combo>1?combo+" câu đúng liên tiếp!":"Chính xác!"}</>:"Cùng xem lại câu này nhé."}</div>}
+      <div className="mt-4" key={activity.id}>
         <AnswerForm
           key={`${phase}-${activity.id}`}
           activity={activity}

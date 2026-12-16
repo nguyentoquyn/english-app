@@ -1,3 +1,6 @@
+import {Quests} from "@/components/quests";
+import {SkyGame} from "@/components/sky-game";
+import {PhraseSummary} from "@/components/phrase-lab";
 import {DailyPostcard} from "@/components/daily-postcard";
 import {RecallPanel} from "@/components/recall-panel";
 import {recallTarget,recallStats} from "@/lib/recall";
@@ -85,6 +88,8 @@ export default async function TodayPage() {
           {[["/nghe","Nghe"],["/noi","Nói"],["/doc","Đọc"],["/viet","Viết"]].map(([url,label])=>
             <Link key={url} href={url}><StudyIcon href={url} size={24}/>{label}</Link>)}
         </nav>
+        <Quests owner={owner} day={studyDay()}/>
+        <SkyGame day={studyDay()} owner={owner}/>
         {unfinished.length>1 && <section className="day-panel">
           <h2><StudyIcon name="book"/>Bài khác đang học</h2>
           {unfinished.slice(1).map(({lesson,position})=>
@@ -116,6 +121,7 @@ export default async function TodayPage() {
           <WeekActivity days={week} goal={goal}/>
           <Link href="/tien-bo" className="day-more">Xem tiến bộ <StudyIcon name="arrow" size={18}/></Link>
         </section>
+        <PhraseSummary owner={user.session.user.id}/>
         <section className="day-panel weekly-challenges">
           <h2><StudyIcon name="medal"/>Thử thách 7 ngày gần nhất</h2>
           {challenges.map(c=><Link key={c.label} href={c.url==="#recall"&&!test?"/tu-vung":c.url} className="block py-2">

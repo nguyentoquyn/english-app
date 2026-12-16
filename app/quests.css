@@ -1,0 +1,43 @@
+.quests{display:grid;gap:.85rem;background:linear-gradient(135deg,var(--color-amber-soft),var(--color-card) 56%);scroll-margin:5rem;min-width:0;grid-template-columns:minmax(0,1fr)}
+.quests header{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;justify-content:space-between}
+.day-view .quests h2{margin:0}
+.quests header b{padding:.35rem .75rem;border-radius:2rem;background:#ffe386;color:#72410b;box-shadow:0 3px #e9b447}
+.quests progress{width:100%;height:.85rem;accent-color:var(--color-violet)}
+.quest-options,.quest-grid,.quest-grid>div{display:grid;gap:.75rem}
+.quest-options{grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr))}
+.quests button{font-weight:850;border:2px solid var(--color-line);border-radius:1rem;box-shadow:0 4px var(--color-line);padding:.65rem .4rem;min-height:46px;overflow-wrap:anywhere;cursor:pointer;background:var(--color-card)}
+.quest-options button{display:grid;justify-items:center;align-content:space-between;gap:.5rem;line-height:1.4}
+.quest-options button svg,.badge-shelf svg,.skill-library a svg{padding:.45rem;background:#c9f7df;color:#07685c;width:2.65rem;height:2.65rem;border-radius:.9rem;display:inline-block}
+.quest-options button:nth-child(2) svg,.skill-library a:nth-child(3n) svg{background:#ffe4c3;color:#a2480c}
+.quest-options button:last-child svg,.skill-library a:nth-child(3n+2) svg{background:#e9dcff;color:#6042b5}
+.quest-options small{color:var(--color-teal-deep)}
+.quests button[aria-pressed=true]{background:var(--color-violet-soft);border-color:var(--color-violet);box-shadow:0 4px var(--color-violet)}
+.quest-grid{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:.8rem 0}
+.quest-grid button:disabled{box-shadow:none;opacity:.6;cursor:default}
+.quest-round{border-radius:1.3rem;background:var(--color-foam);padding:1rem;line-height:1.55}
+.flight{scroll-margin:5rem}
+.study-view .badge-shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:1rem}
+.badge-shelf li{border:2px solid var(--color-line);text-align:center;box-shadow:0 4px var(--color-line);padding:1rem}
+.badge-shelf li svg{display:block;margin:0 auto .5rem;background:var(--color-line);color:var(--color-muted);border-radius:50%}
+.badge-shelf li.bg-foam svg{color:#874a08;background:#ffdc66;box-shadow:0 4px #edab2f}
+.badge-shelf li p:first-child{font-weight:900;font-size:1.03rem;margin-bottom:.3rem}
+.study-view :is(div,header,section):has(>h1.font-serif):not(:has(>form)){
+ background:radial-gradient(circle at 92% 2%,#ffffff42 0 2rem,transparent 2.1rem),radial-gradient(circle at 108% 95%,color-mix(in srgb,var(--accent) 13%,transparent) 0 10rem,transparent 10.1rem),linear-gradient(120deg,var(--wash),var(--color-card));
+ border:2px solid color-mix(in srgb,var(--accent) 22%,var(--color-line));box-shadow:0 5px color-mix(in srgb,var(--accent) 23%,var(--color-line))}
+.study-view h1.font-serif:before{display:inline-grid;place-items:center;content:"✦";width:1.45em;height:1.45em;vertical-align:middle;margin:0 .42em .12em 0;border-radius:36%;background:var(--accent);color:var(--color-card);box-shadow:inset 0 -5px #0002;transform:rotate(-9deg);font-family:system-ui}
+.study-view :is(h2,h3).font-serif,.study-view .toeic h1{font-family:var(--font-be);font-weight:900;line-height:1.4}
+.study-view :is(a.bg-card,.skill-library a,.study-row,.track-link){border:2px solid var(--color-line);border-radius:1.1rem;box-shadow:0 4px var(--color-line)}
+.study-view .study-row{padding:.85rem;margin:.75rem 0}
+.study-view :is(input:not([type]),input[type=text],input[type=search],textarea,select){border:2px solid var(--color-line);border-radius:1rem;box-shadow:inset 0 3px #0d425309}
+.study-view .toeic:not(.exam-room)>header{background:radial-gradient(circle at 96% 10%,#ffffff18 12%,transparent 12.2% 16%,#ffffff15 16.2% 17%,transparent 17.2%),linear-gradient(125deg,#193d75,#5741ab);box-shadow:0 6px #26286c}
+.study-view .toeic .go{box-shadow:0 4px #edaa45;font-weight:900}
+.study-view .toeic:not(.exam-room) .tsheet{border:2px solid var(--color-line);border-radius:1.35rem;box-shadow:0 4px var(--color-line)}
+@media(prefers-reduced-motion:no-preference){
+ .quest-round,.study-view h1.font-serif:before{animation:sky-enter .34s ease-out}
+ .quests button,.badge-shelf li,.study-view .study-row,.study-view .toeic .go,.study-view .track-link{transition:transform .16s,box-shadow .16s}
+ .quests button:not(:disabled):hover,.badge-shelf li:hover,.study-view .study-row:hover,.study-view .toeic .go:hover,.study-view .track-link:hover{transform:translateY(-3px)}
+ .quests button:not(:disabled):active,.study-view .study-row:active,.study-view .toeic .go:active{transform:translateY(3px)}
+ .badge-shelf li:hover svg,.quests button:hover svg{animation:quest-tilt .4s ease-in-out}
+ @keyframes quest-tilt{40%{transform:rotate(-14deg) scale(1.12)}75%{transform:rotate(9deg)}}
+}
+@media(max-width:520px){.quest-options{grid-template-columns:1fr}.quest-options button{display:flex;justify-content:space-between;align-items:center;font-size:.88rem}.quest-options svg,.quest-options small{flex:none}.quest-grid{font-size:.86rem;gap:.5rem}}

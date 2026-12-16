@@ -51,4 +51,8 @@ export const BADGES: { id: string; name: string; desc: string }[] = [
   { id: "dictation", name: "Tai sắc", desc: "Chép chính tả đạt." },
   { id: "checkpoint", name: "Vượt ải", desc: "Đạt bài kiểm tra một unit." },
   { id: "mock", name: "Vào phòng thi", desc: "Đạt từ 80% một bài thi thử bấm giờ." },
+  {"id":"flight","name":"Phi công ngôn ngữ","desc":"Ghép đúng ba câu."},
+  {"id":"pairs","name":"Đôi bạn từ vựng","desc":"Ghép đúng bốn cặp từ."},
+  {"id":"gap","name":"Thám tử từ vựng","desc":"Điền ba từ còn thiếu."},
+  {"id":"daily","name":"Một ngày trọn vẹn","desc":"Hoàn thành ba thử thách trong một ngày."},
 ];

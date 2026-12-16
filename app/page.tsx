@@ -1,5 +1,5 @@
 import {AuthPanel} from "@/components/auth-panel";
-import {Harbor} from "@/components/harbor";
+import {Sky} from "@/components/sky";
 import { QuickSample } from "@/components/quick-sample";
 import Link from "next/link";
 
@@ -43,9 +43,9 @@ export default async function HomePage() {
       </header>
       <main className="grid flex-1 gap-10 py-6">
         <section className="harbor landing-port">
-          <Harbor/>
+          <Sky/>
           <div className="port-copy">
-            <small>WIUEDU　 /　 ENGLISH EVERY DAY</small>
+            <small>✦  WIUEDU  ·  ENGLISH EVERY DAY</small>
             <h1>Hôm nay, mình<br/>nói tiếng Anh nhé?</h1>
             <p>Bắt đầu bằng một tình huống đời thường. Học miễn phí, không cần email hay bài kiểm tra đầu vào.</p>
             {session?<Link className="harbor-start" href="/hom-nay">Học tiếp →</Link>:<AuthPanel quick/>}
