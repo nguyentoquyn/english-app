@@ -1,0 +1,50 @@
+{
+  "hello": [
+    "When I answered the phone, I said hello to my aunt.",
+    "Chào người khác bằng say hello to + người."
+  ],
+  "name": [
+    "Please write your name on the visitor card.",
+    "Sau your cần một danh từ. Write your name là viết tên của bạn."
+  ],
+  "meet": [
+    "Let's meet outside the library at six.",
+    "Sau Let’s dùng động từ nguyên mẫu. Meet someone là gặp ai đó."
+  ],
+  "friend": [
+    "I brought a friend to the language club.",
+    "Sau a dùng danh từ số ít. A friend là một người bạn."
+  ],
+  "water": [
+    "Could I have a glass of water with my meal?",
+    "Dùng a glass of để nói một cốc nước."
+  ],
+  "bread": [
+    "We need a loaf of bread for breakfast.",
+    "A loaf of bread là một ổ bánh mì."
+  ],
+  "buy": [
+    "Can I buy a ticket on this bus?",
+    "Sau can dùng buy, không thêm to."
+  ],
+  "price": [
+    "Does the price include delivery?",
+    "The price là mức giá. Câu hỏi dùng does với danh từ số ít."
+  ],
+  "appointment": [
+    "I need to make an appointment with my dentist.",
+    "Dùng make an appointment with để đặt lịch với ai đó."
+  ],
+  "doctor": [
+    "The doctor asked me to rest for two days.",
+    "Ask someone to do something là yêu cầu ai làm gì."
+  ],
+  "time": [
+    "What time does the last train leave?",
+    "What time hỏi giờ cụ thể. Sau does dùng leave."
+  ],
+  "ticket": [
+    "Keep your ticket until the end of the journey.",
+    "Keep your ticket là giữ vé của bạn."
+  ]
+}

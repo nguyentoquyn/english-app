@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  serverExternalPackages: ["better-sqlite3", "unpdf"],
+  // Trang học đọc cookie và SQLite mỗi request. Tắt cache component để khỏi
+  // bọc mọi truy vấn trong Suspense.
+  cacheComponents: false,
   turbopack: {
     rules: {
       "*.css": {

@@ -1,0 +1,91 @@
+{
+  "now": 1700000000000,
+  "fresh": [
+    {
+      "grade": 1,
+      "card": {
+        "due": 1700000060000,
+        "stability": 0.212,
+        "difficulty": 6.4133,
+        "scheduledDays": 0,
+        "learningSteps": 0,
+        "reps": 1,
+        "lapses": 0,
+        "state": 1,
+        "lastReview": 1700000000000
+      }
+    },
+    {
+      "grade": 2,
+      "card": {
+        "due": 1700000330000,
+        "stability": 1.2931,
+        "difficulty": 5.11217071,
+        "scheduledDays": 0,
+        "learningSteps": 0,
+        "reps": 1,
+        "lapses": 0,
+        "state": 1,
+        "lastReview": 1700000000000
+      }
+    },
+    {
+      "grade": 3,
+      "card": {
+        "due": 1700000600000,
+        "stability": 2.3065,
+        "difficulty": 2.11810397,
+        "scheduledDays": 0,
+        "learningSteps": 1,
+        "reps": 1,
+        "lapses": 0,
+        "state": 1,
+        "lastReview": 1700000000000
+      }
+    },
+    {
+      "grade": 4,
+      "card": {
+        "due": 1700691200000,
+        "stability": 8.2956,
+        "difficulty": 1,
+        "scheduledDays": 8,
+        "learningSteps": 0,
+        "reps": 1,
+        "lapses": 0,
+        "state": 2,
+        "lastReview": 1700000000000
+      }
+    }
+  ],
+  "second": {
+    "grade": 3,
+    "at": 1700000600000,
+    "card": {
+      "due": 1700173400000,
+      "stability": 2.3065,
+      "difficulty": 2.11121424,
+      "scheduledDays": 2,
+      "learningSteps": 0,
+      "reps": 2,
+      "lapses": 0,
+      "state": 2,
+      "lastReview": 1700000600000
+    }
+  },
+  "review": {
+    "grade": 1,
+    "at": 1700086400000,
+    "card": {
+      "due": 1700087000000,
+      "stability": 1.21617837,
+      "difficulty": 7.02698957,
+      "scheduledDays": 0,
+      "learningSteps": 0,
+      "reps": 2,
+      "lapses": 1,
+      "state": 3,
+      "lastReview": 1700086400000
+    }
+  }
+}

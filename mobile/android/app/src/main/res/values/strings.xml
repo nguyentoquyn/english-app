@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Wiuedu</string>
+    <string name="gate_body">Học trên máy không cần mạng và không cần tài khoản. Bản điện thoại và bản web không tự cập nhật cho nhau. Muốn chuyển tiến độ thì xuất file và nhập đúng Key ID. Gõ mã mà không kèm file thì không kéo được dữ liệu.</string>
+    <string name="learn_offline">Học trên máy</string>
+    <string name="server_body">Mở bản web khi máy tính đang chạy Wiuedu và hai máy cùng Wi-Fi. YouTube, Gia sư Grok và đọc PDF nằm ở cửa này.</string>
+    <string name="server_hint">http://192.168.1.10:3000</string>
+    <string name="open_server">Mở bản web</string>
+    <string name="open">Vào học</string>
+    <string name="change_server">Đổi cửa</string>
+    <string name="offline_title">Không mở được máy chủ</string>
+    <string name="offline_body">Wiuedu không vào được địa chỉ vừa lưu. Bài học trên máy vẫn còn. Kiểm tra máy tính đang chạy và cùng Wi-Fi, hoặc quay lại học trên máy.</string>
+    <string name="widget_desc">Một thẻ từ đến hạn trên màn hình chính</string>
+</resources>

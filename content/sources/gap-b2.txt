@@ -1,0 +1,6 @@
+Khoảng trống CEFR-J Wordlist 1.6 so với sổ từ Wiuedu.
+Chỉ headword còn thiếu. Nghĩa tiếng Việt và ví dụ không lấy từ bảng này.
+Nguồn: CEFR-J Wordlist Version 1.6. Compiled by Yukio Tono, Tokyo University of Foreign Studies. Retrieved from https://www.cefr-j.org/data/CEFRJ_wordlist_ver1.6.zip on 08/12/2026.
+
+# B2 thiếu 0
+

@@ -1,36 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wiuedu
 
-## Getting Started
+Web học tiếng Anh và ứng dụng Android. Kho chứa mã nguồn, dữ liệu khóa học, đề luyện tập, ảnh, âm thanh và bản cài đặt Android trong public/wiuedu.apk.
 
-First, run the development server:
+## Chạy web trên máy mới
 
-```bash
+Đã dùng Node.js 26 và npm. Chạy trong thư mục vừa clone.
+
+```sh
+npm ci
+node -e "require('node:fs').writeFileSync('.env.local','BETTER_AUTH_SECRET='+require('node:crypto').randomBytes(32).toString('hex')+'\nBETTER_AUTH_URL=http://localhost:3000\n',{flag:'wx'})"
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Mở [Wiuedu](http://localhost:3000). Lệnh tạo cấu hình chỉ cần chạy một lần và không ghi đè tệp đã có. Dùng npm run build rồi npm start để chạy bản production. Các tệp phục vụ học ngoại tuyến trong public được tạo lại tự động khi chạy dev hoặc build. Âm thanh trong data/audio đã có sẵn, không cần chạy trình tạo âm thanh Windows.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Android
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Mở mobile/android trong Android Studio với SDK 35, Gradle 8.11.1 và JDK 17. Có thể dùng bản debug để phát triển. Muốn ký bản phát hành cần cấu hình keystore.properties riêng.
 
-## Learn More
+## Dữ liệu riêng
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Kho không chứa khóa ký, cấu hình máy, cơ sở dữ liệu tài khoản hoặc tiến độ cá nhân. Sổ luyện câu lưu trong trình duyệt. Không cần khóa API trả phí để học.

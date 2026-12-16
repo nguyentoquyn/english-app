@@ -1,0 +1,95 @@
+plugins {
+    id "com.android.application"
+    id "org.jetbrains.kotlin.android"
+    id "org.jetbrains.kotlin.plugin.compose"
+}
+
+android {
+    namespace "app.wiuedu.learn"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "app.wiuedu.learn"
+        minSdk 26
+        targetSdk 35
+        versionCode 9
+        versionName "0.7.0"
+    }
+
+    def keystorePropertiesFile = rootProject.file("keystore.properties")
+    def keystoreProperties = new Properties()
+    if (keystorePropertiesFile.exists()) {
+        keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePropertiesFile.exists()) {
+                storeFile file(keystoreProperties["storeFile"])
+                storePassword keystoreProperties["storePassword"]
+                keyAlias keystoreProperties["keyAlias"]
+                keyPassword keystoreProperties["keyPassword"]
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+            if (keystorePropertiesFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    buildFeatures {
+        compose true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
+
+dependencies {
+    def composeBom = platform("androidx.compose:compose-bom:2024.10.01")
+    implementation composeBom
+    implementation "androidx.compose.ui:ui"
+    implementation "androidx.compose.foundation:foundation"
+    implementation "androidx.compose.material3:material3"
+    implementation "androidx.activity:activity-compose:1.9.3"
+    implementation "androidx.core:core:1.15.0"
+    implementation "com.google.zxing:core:3.5.3"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0"
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "org.json:json:20240303"
+}
+
+def repo = rootProject.projectDir.parentFile.parentFile
+
+tasks.register("packCourse", Exec) {
+    workingDir repo
+    commandLine "cmd", "/c", "set NODE_OPTIONS=--conditions=react-server&& npx tsx scripts/pack-course.ts"
+}
+
+
+tasks.register("packLab", Sync) {
+    from(new File(repo,"public/lab")) { into "lab" }
+    from(new File(repo,"node_modules/@wllama/wllama/esm/index.js")) { into "lab"; rename { "runtime.js" } }
+    from(new File(repo,"node_modules/@wllama/wllama/esm/single-thread/wllama.wasm")) { into "lab"; rename { "runtime.wasm" } }
+    from(new File(repo,"node_modules/@wllama/wllama/LICENCE")) { into "lab"; rename { "license.txt" } }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    into layout.buildDirectory.dir("generated/labAssets")
+}
+android.sourceSets.main.assets.srcDir(layout.buildDirectory.dir("generated/labAssets"))
+afterEvaluate {
+    tasks.named("preBuild").configure { dependsOn("packLab") }
+    tasks.named("preBuild").configure { dependsOn("packCourse") }
+}

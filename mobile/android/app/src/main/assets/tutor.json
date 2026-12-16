@@ -1,0 +1,369 @@
+{
+  "scenes": [
+    {
+      "title": "A1 · Quán cà phê",
+      "goal": "Gọi món và nói rõ lựa chọn của bạn.",
+      "nodes": [
+        {
+          "prompt": "What would you like to drink?",
+          "hint": "Dùng I’d like + đồ uống. Chọn cà phê hoặc trà.",
+          "options": [
+            {
+              "line": "I'd like a coffee, please.",
+              "examples": [
+                "coffee please",
+                "can I get coffee",
+                "a cup of coffee",
+                "black coffee"
+              ],
+              "next": 1,
+              "result": ""
+            },
+            {
+              "line": "Could I have some tea?",
+              "examples": [
+                "tea please",
+                "a cup of tea",
+                "green tea",
+                "iced tea"
+              ],
+              "next": 2,
+              "result": ""
+            }
+          ]
+        },
+        {
+          "prompt": "How do you take your coffee?",
+          "hint": "Nói bạn muốn thêm sữa hay uống đen.",
+          "options": [
+            {
+              "line": "With milk, please.",
+              "examples": [
+                "milk please",
+                "add milk",
+                "some milk"
+              ],
+              "next": -1,
+              "result": "Here's your coffee with milk. • With milk nghĩa là có sữa."
+            },
+            {
+              "line": "Black, please.",
+              "examples": [
+                "black coffee",
+                "plain black",
+                "just black",
+                "no milk"
+              ],
+              "next": -1,
+              "result": "Here's your black coffee. • Black coffee là cà phê đen."
+            }
+          ]
+        },
+        {
+          "prompt": "Would you like your tea hot or iced?",
+          "hint": "Dùng hot hoặc iced trước tên đồ uống.",
+          "options": [
+            {
+              "line": "Hot tea, please.",
+              "examples": [
+                "hot please",
+                "warm tea",
+                "something hot"
+              ],
+              "next": -1,
+              "result": "Here's your hot tea. • Hot mô tả nhiệt độ."
+            },
+            {
+              "line": "I'd prefer iced tea.",
+              "examples": [
+                "iced please",
+                "with ice",
+                "cold tea"
+              ],
+              "next": -1,
+              "result": "Here's your iced tea. • I’d prefer diễn đạt sở thích."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "A2 · Nhà ga",
+      "goal": "Mua vé và hỏi thông tin cho chuyến đi.",
+      "nodes": [
+        {
+          "prompt": "Where are you travelling to?",
+          "hint": "Mua vé đến Oxford hoặc London bằng a ticket to…",
+          "options": [
+            {
+              "line": "A ticket to Oxford, please.",
+              "examples": [
+                "go to Oxford",
+                "Oxford station",
+                "travel to Oxford"
+              ],
+              "next": 1,
+              "result": ""
+            },
+            {
+              "line": "I'd like to go to London.",
+              "examples": [
+                "ticket to London",
+                "London please",
+                "London station"
+              ],
+              "next": 2,
+              "result": ""
+            }
+          ]
+        },
+        {
+          "prompt": "Single or return?",
+          "hint": "Chọn vé một chiều hoặc khứ hồi.",
+          "options": [
+            {
+              "line": "A single ticket, please.",
+              "examples": [
+                "one way",
+                "single please",
+                "just one way"
+              ],
+              "next": -1,
+              "result": "One single to Oxford. • A single là vé một chiều."
+            },
+            {
+              "line": "Return, please.",
+              "examples": [
+                "round trip",
+                "return ticket",
+                "both ways"
+              ],
+              "next": -1,
+              "result": "One return to Oxford. • A return gồm cả lượt về."
+            }
+          ]
+        },
+        {
+          "prompt": "The next train leaves soon. What else would you like to know?",
+          "hint": "Hỏi giờ hoặc sân ga.",
+          "options": [
+            {
+              "line": "What time does it leave?",
+              "examples": [
+                "what time",
+                "when does it leave",
+                "departure time"
+              ],
+              "next": -1,
+              "result": "It leaves at ten. • Sau does dùng leave."
+            },
+            {
+              "line": "Which platform do I need?",
+              "examples": [
+                "what platform",
+                "which platform",
+                "platform number"
+              ],
+              "next": -1,
+              "result": "Platform four. • Which dùng khi chọn giữa các sân ga."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "B1 · Hẹn gặp",
+      "goal": "Thương lượng thay đổi lịch và chốt cách gặp.",
+      "nodes": [
+        {
+          "prompt": "Can we meet on Friday?",
+          "hint": "Đồng ý hoặc đề xuất thứ Hai.",
+          "options": [
+            {
+              "line": "Friday works for me.",
+              "examples": [
+                "yes Friday",
+                "Friday is fine",
+                "sure Friday works"
+              ],
+              "next": 1,
+              "result": ""
+            },
+            {
+              "line": "Could we move it to Monday?",
+              "examples": [
+                "Monday instead",
+                "reschedule to Monday",
+                "how about Monday"
+              ],
+              "next": 2,
+              "result": ""
+            }
+          ]
+        },
+        {
+          "prompt": "Would you prefer the morning or the afternoon?",
+          "hint": "Nói rõ khoảng thời gian.",
+          "options": [
+            {
+              "line": "The morning would be best.",
+              "examples": [
+                "in the morning",
+                "morning please",
+                "before lunch"
+              ],
+              "next": -1,
+              "result": "Friday morning it is. • Dùng on Friday morning cho một buổi cụ thể."
+            },
+            {
+              "line": "Let's meet in the afternoon.",
+              "examples": [
+                "afternoon please",
+                "after lunch",
+                "afternoon is fine"
+              ],
+              "next": -1,
+              "result": "See you on Friday afternoon. • Let’s đi với động từ nguyên mẫu."
+            }
+          ]
+        },
+        {
+          "prompt": "Monday is fine. Shall we meet online or in person?",
+          "hint": "Chọn họp trực tuyến hoặc gặp trực tiếp.",
+          "options": [
+            {
+              "line": "Could we meet online?",
+              "examples": [
+                "video call",
+                "online please",
+                "by video"
+              ],
+              "next": -1,
+              "result": "I'll send a link. • Meet online là gặp trực tuyến."
+            },
+            {
+              "line": "I'd rather meet in person.",
+              "examples": [
+                "face to face",
+                "in person please",
+                "at the office"
+              ],
+              "next": -1,
+              "result": "See you at the office. • Sau would rather dùng meet."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "rules": [
+    [
+      "he|she|it",
+      "are|am",
+      "is",
+      "Hòa hợp chủ ngữ",
+      "He, she, it đi với is ở hiện tại.",
+      "My sister ___ a teacher.",
+      "is"
+    ],
+    [
+      "i",
+      "is|are",
+      "am",
+      "Động từ be",
+      "Với chủ ngữ I, hãy dùng am ở hiện tại.",
+      "I ___ ready to leave.",
+      "am"
+    ],
+    [
+      "we|they|you",
+      "is|am",
+      "are",
+      "Động từ be",
+      "You, we và they đi với are ở hiện tại.",
+      "My friends ___ here.",
+      "are"
+    ],
+    [
+      "he|she|it",
+      "go",
+      "goes",
+      "Ngôi thứ ba",
+      "Ở hiện tại đơn, go đổi thành goes sau he, she, it.",
+      "Lan ___ to work by bus. (go)",
+      "goes"
+    ],
+    [
+      "he|she|it",
+      "have",
+      "has",
+      "Ngôi thứ ba",
+      "Have đổi thành has sau he, she, it ở hiện tại đơn.",
+      "Ben ___ a new bike. (have)",
+      "has"
+    ],
+    [
+      "can|could|should|must|will",
+      "to",
+      "",
+      "Động từ khuyết thiếu",
+      "Sau can, could, should, must hoặc will dùng động từ nguyên mẫu không to.",
+      "She can ___ well. (swim)",
+      "swim"
+    ],
+    [
+      "did",
+      "went",
+      "go",
+      "Quá khứ đơn",
+      "Did đã mang thì quá khứ. Dùng go thay vì went.",
+      "Where did he ___ yesterday? (go)",
+      "go"
+    ],
+    [
+      "does",
+      "goes",
+      "go",
+      "Câu hỏi hiện tại",
+      "Does đã đánh dấu ngôi thứ ba. Dùng go trong câu hỏi.",
+      "How does she ___ home? (go)",
+      "go"
+    ],
+    [
+      "a",
+      "apple|orange|hour|umbrella",
+      "an",
+      "Mạo từ",
+      "Dùng an trước âm nguyên âm, kể cả hour vì h câm.",
+      "It takes ___ hour.",
+      "an"
+    ],
+    [
+      "an",
+      "university|hotel|book|ticket",
+      "a",
+      "Mạo từ",
+      "Dùng a trước âm phụ âm. University bắt đầu bằng âm /j/.",
+      "She studies at ___ university.",
+      "a"
+    ],
+    [
+      "interested",
+      "on|at",
+      "in",
+      "Giới từ",
+      "Dùng interested in + danh từ hoặc V-ing.",
+      "I’m interested ___ music.",
+      "in"
+    ],
+    [
+      "listen",
+      "music",
+      "to",
+      "Giới từ",
+      "Khi có tân ngữ, dùng listen to.",
+      "We listen ___ the radio.",
+      "to"
+    ]
+  ]
+}

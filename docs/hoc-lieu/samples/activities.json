@@ -1,0 +1,101 @@
+[
+  {
+    "id": "sample-a1-choice-vocab",
+    "type": "choice",
+    "skill": "vocab",
+    "prompt": "Choose the word that completes the sentence. I drink a glass of ___.",
+    "options": ["water", "window", "week"],
+    "answer": 0,
+    "explain": "Water is a drink. A window is part of a building, and a week is a period of time."
+  },
+  {
+    "id": "sample-a1-fill-grammar",
+    "type": "fill",
+    "skill": "grammar",
+    "prompt": "My sister ___ at home today.",
+    "answers": ["is"],
+    "explain": "Use is with the singular subject my sister."
+  },
+  {
+    "id": "sample-a1-order-grammar",
+    "type": "order",
+    "skill": "grammar",
+    "prompt": "Put the words in order to make a question.",
+    "answer": "Where is the bus stop?",
+    "explain": "In this question, where comes first, followed by is and the subject."
+  },
+  {
+    "id": "sample-a1-match-vocab",
+    "type": "match",
+    "skill": "vocab",
+    "prompt": "Match each place with what you can do there.",
+    "pairs": [
+      { "left": "library", "right": "borrow a book" },
+      { "left": "cafe", "right": "order a drink" },
+      { "left": "bus stop", "right": "wait for a bus" }
+    ]
+  },
+  {
+    "id": "sample-a1-listen-listening",
+    "type": "listen",
+    "skill": "listening",
+    "prompt": "Listen and choose the meeting time.",
+    "say": "The meeting starts at half past eight.",
+    "options": ["8:30", "8:15", "9:30"],
+    "answer": 0,
+    "explain": "Half past eight means 8:30. This sample uses the app's speech synthesis."
+  },
+  {
+    "id": "sample-a1-dictation-listening",
+    "type": "dictation",
+    "skill": "listening",
+    "prompt": "Listen and type the sentence.",
+    "say": "We have two blue bags."
+  },
+  {
+    "id": "sample-a1-speak-pronunciation",
+    "type": "speak",
+    "skill": "pronunciation",
+    "prompt": "Read the sentence aloud.",
+    "say": "These shoes are new.",
+    "tip": "Keep the voiced /ð/ at the start of these and the /ʃ/ sound in shoes."
+  },
+  {
+    "id": "sample-a1-write-writing",
+    "type": "write",
+    "skill": "writing",
+    "prompt": "Write four or more sentences about your morning routine.",
+    "minWords": 25,
+    "hint": "Use the present simple. Include one time and one thing you eat or drink."
+  },
+  {
+    "id": "sample-a1-fix-grammar",
+    "type": "fix",
+    "skill": "grammar",
+    "prompt": "Rewrite the sentence correctly.",
+    "wrong": "They is in the kitchen.",
+    "answer": "They are in the kitchen.",
+    "explain": "Use are with the plural subject they."
+  },
+  {
+    "id": "sample-a1-bool-reading",
+    "type": "bool",
+    "skill": "reading",
+    "prompt": "Read the sentence: The shop opens at nine. Statement: The shop opens before nine.",
+    "answer": false,
+    "explain": "The shop opens at nine, so it does not open before nine."
+  },
+  {
+    "id": "sample-a1-sort-speaking",
+    "type": "sort",
+    "skill": "speaking",
+    "prompt": "Put the lines in order to complete the conversation.",
+    "lines": [
+      "Hello. Can I help you?",
+      "Yes, please. I need a ticket to the town centre.",
+      "Single or return?",
+      "A single, please."
+    ],
+    "explain": "The assistant offers help, the passenger asks for a ticket, then chooses a single ticket."
+  }
+]
