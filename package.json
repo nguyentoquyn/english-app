@@ -7,7 +7,10 @@
     "predev": "node scripts/offline-grade.mjs",
     "prebuild": "node scripts/check-free.mjs && node scripts/offline-grade.mjs",
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && npm run build:cloudflare",
+    "build:cloudflare": "node scripts/offline-grade.mjs && node scripts/cloud-study.mjs && node cloudflare/assets.mjs",
+    "start:cloudflare": "node cloudflare/host.mjs",
+    "preview:cloudflare": "wrangler dev --local",
     "start": "next start",
     "lint": "eslint"
   },
@@ -27,6 +30,7 @@
     "server-only": "^0.0.1",
     "ts-fsrs": "^6.0.1",
     "unpdf": "^3.0.0",
+    "ws": "8.23.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -39,6 +43,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "4.174.0"
   }
 }

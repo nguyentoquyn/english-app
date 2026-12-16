@@ -22,7 +22,7 @@ export function proxy(request: NextRequest) {
   headers.set("x-pathname", path);
   const open = OPEN.some((pattern) => pattern.test(path));
   if (!open && !getSessionCookie(request)) {
-    const url = new URL("/vao-hoc", request.url);
+    const url = new URL("/vao-hoc", process.env.WIU_DATABASE_DIR ? process.env.BETTER_AUTH_URL : request.url);
     const back = kepReturn(`${path}${request.nextUrl.search}`);
     if (back) url.searchParams.set("next", back);
     return NextResponse.redirect(url);

@@ -444,9 +444,13 @@ internal fun CardPlayer(
     val scope = rememberCoroutineScope()
     var queue by remember(loadKey) { mutableStateOf<List<Pair<ProgressDb.CardRow?, CoursePack.Face>>?>(null) }
     var index by remember(loadKey) { mutableIntStateOf(0) }
+    var recall by remember(loadKey) { mutableStateOf(false) }
+    var retryFrom by remember(loadKey) { mutableIntStateOf(Int.MAX_VALUE) }
+    var fixed by remember(loadKey) { mutableIntStateOf(0) }
     var handedOff by remember(loadKey) { mutableStateOf(false) }
     LaunchedEffect(loadKey) {
         queue = DbIo.await { load() }
+        retryFrom = queue?.size ?: Int.MAX_VALUE
     }
     val items = queue
     if (items == null) {
@@ -469,10 +473,14 @@ internal fun CardPlayer(
         ScreenScroll {
             Title(title)
             Body(if (items.isEmpty()) "Chưa có thẻ đến hạn" else "Hết phiên này")
+            if(items.size>retryFrom) Body("Số từ khó đã nhớ lại · $fixed / "+(items.size-retryFrom))
         }
         return
     }
-    var openFace by remember(index) { mutableStateOf(false) }
+    val retry = index >= retryFrom
+    var typed by remember(loadKey,index) { mutableStateOf("") }
+    var saving by remember(loadKey,index) { mutableStateOf(false) }
+    var openFace by remember(loadKey,index) { mutableStateOf(false) }
     var noted by remember(index) { mutableStateOf(false) }
     val reduce = remember {
         Settings.Global.getFloat(activity.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
@@ -491,7 +499,23 @@ internal fun CardPlayer(
                 Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = maxHeight),
                 verticalArrangement = Arrangement.Center,
             ) {
-                if (reduce) {
+                if(!openFace && !retry) Quiet(if(recall)"Chuyển sang lật thẻ" else "Tự nhớ từ tiếng Anh"){recall=!recall;typed=""}
+                if(retry)Body("Ôn lại từ khó · Không đổi lịch ôn",true)
+                if((recall||retry)&&!openFace){
+                    FoamBlock{
+                        Body(face.vi)
+                        val gap=recallGap(face.example,face.word)
+                        if(gap.isNotBlank())Body(gap,true)
+                        OutlinedTextField(typed,{typed=it.take(150)},label={Text("Nhập từ tiếng Anh")},singleLine=true,modifier=Modifier.fillMaxWidth())
+                    }
+                }else if ((recall||retry)&&openFace){
+                    FoamBlock{
+                        Body(if(typed.isNotBlank()&&norm(typed)==norm(face.word))"Chính xác!" else "Đáp án · "+face.word)
+                        if(typed.isNotBlank()&&norm(typed)!=norm(face.word))Body("Bạn đã viết · $typed",true)
+                        Body(face.vi)
+                        if(face.example.isNotBlank())Body(face.example,true)
+                    }
+                }else if (reduce) {
                     CardFace(openFace, face)
                 } else {
                     val angle by animateFloatAsState(if (openFace) 180f else 0f, animationSpec = tween(220), label = "flip")
@@ -516,12 +540,17 @@ internal fun CardPlayer(
                 }
             }
         }
-        Quiet("Nghe") {
+        if(openFace||(!recall&&!retry)) Quiet("Nghe") {
             LocalHost.readyListener = { activity.playSpeech() }
             activity.prepareSpeech(face.word, accent, 1f, false)
         }
         if (!openFace) {
-            Tap("Xem nghĩa", true) { openFace = true }
+            Tap(if(!recall&&!retry)"Xem nghĩa" else if(typed.isBlank())"Xem đáp án" else "Kiểm tra", true) { openFace = true }
+        } else if(retry){
+            Tap("Tiếp tục",true){
+                if(typed.isNotBlank()&&norm(typed)==norm(face.word))fixed++
+                index++
+            }
         } else {
             Line(if (noted) "Đã lưu vào sổ" else "Lưu vào sổ") {
                 scope.launch {
@@ -529,7 +558,9 @@ internal fun CardPlayer(
                     noted = true
                 }
             }
-            GradePad { grade ->
+            fun submitGrade(grade:Int) {
+                if(saving)return
+                saving=true
                 scope.launch {
                     val now = System.currentTimeMillis()
                     val next = Fsrs.next(item.first?.let(::cardOf), grade, now)
@@ -551,10 +582,13 @@ internal fun CardPlayer(
                         activity.store().selfRate(face.id,grade)
                     }
                     ReviewWidget.refresh(activity)
-                    openFace = false
+                    if(grade==1){queue=items+item}
                     index += 1
                 }
             }
+            if(recall&& (typed.isBlank()||norm(typed)!=norm(face.word))){
+                Tap("Ôn lại cuối lượt",true,enabled=!saving){submitGrade(1)}
+            }else GradePad {submitGrade(it)}
         }
     }
 }

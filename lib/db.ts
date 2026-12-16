@@ -15,7 +15,7 @@ type Bag = {
 const globalForDb = globalThis as unknown as { __rannh?: Bag };
 
 function open(): Bag {
-  const dir = path.join(process.cwd(), "data");
+  const dir = process.env.WIU_DATABASE_DIR || path.join(process.cwd(), "data");
   fs.mkdirSync(dir, { recursive: true });
   const sqlite = new Database(path.join(dir, "app.db"));
   sqlite.pragma("journal_mode = WAL");

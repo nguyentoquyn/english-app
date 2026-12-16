@@ -70,3 +70,9 @@ next-env.d.ts
 /mobile/android/build/
 /mobile/android/app/build/
 /mobile/android/local.properties
+
+/.wrangler/
+/.cloud-study/
+
+/.cloud-dist/
+/.dev.vars*

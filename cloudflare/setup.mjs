@@ -1,0 +1,12 @@
+import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+import crypto from "node:crypto";
+const host=process.argv[2];
+if(!/^[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/.test(host))throw Error("Use the Worker hostname, without https://");
+const dir=path.resolve(process.env.WIU_STATE||path.join(os.homedir(),".wiuedu","hosting"));
+fs.mkdirSync(dir,{recursive:true,mode:0o700});
+const file=path.join(dir,"connector.json");
+if(!fs.existsSync(file))fs.writeFileSync(file,JSON.stringify({WIU_HOST:host,WIU_KEY:crypto.randomBytes(32).toString("hex")}),{flag:"wx",mode:0o600});
+else if(JSON.parse(fs.readFileSync(file)).WIU_HOST!==host)throw Error("This folder already belongs to a different Worker");
+console.log("Connector configuration: "+file);

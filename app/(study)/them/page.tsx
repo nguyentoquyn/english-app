@@ -47,7 +47,7 @@ export default async function MorePage() {
   const look = appearanceOf(user.profile);
   const host = (await headers()).get("host") ?? "";
   const port = host.match(/:(\d+)$/)?.[1] ?? "3000";
-  const origins = lanOrigins(port);
+  const origins = process.env.WIU_DATABASE_DIR ? [process.env.BETTER_AUTH_URL!] : lanOrigins(port);
   return (
     <div className="grid gap-4">
       <div>
@@ -82,7 +82,7 @@ export default async function MorePage() {
       <section className={panelClass}>
         <h2 className="font-serif text-2xl">Điện thoại</h2>
         <p className="mt-2 text-sm leading-6 text-muted">
-          Android 0.10.0 · Bản thử nghiệm. Xuất bản sao lưu trong mục Nội dung trước khi cập nhật. Cài đè bản cũ, giữ nguyên dữ liệu ứng dụng. Hội thoại AI cần tải riêng khoảng 271 MB. Có thể tắt AI và luyện theo mẫu.
+          Android 0.11.0 · Bản thử nghiệm. Xuất bản sao lưu trong mục Nội dung trước khi cập nhật. Cài đè bản cũ, giữ nguyên dữ liệu ứng dụng. Hội thoại AI cần tải riêng khoảng 271 MB. Có thể tắt AI và luyện theo mẫu.
         </p>
         <p className="mt-3 rounded-2xl bg-foam p-4 text-sm leading-relaxed">Để đồng bộ Sổ luyện câu và lịch ôn, đăng nhập cùng tài khoản trong bản web trên Android qua HTTPS. Trong ứng dụng, chọn “Liên kết tiến độ web” rồi xác nhận hồ sơ. Địa chỉ HTTP trong mạng nội bộ chỉ dùng để mở web.</p>
         {origins.length ? (
